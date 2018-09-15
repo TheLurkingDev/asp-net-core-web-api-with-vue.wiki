@@ -46,3 +46,47 @@ public static void ConfigureIISIntegration(this IServiceCollection services)
 ```
 
 
+# Editing Startup To Add Services and Middleware
+
+```c#
+public void ConfigureServices(IServiceCollection services)
+{
+      services.ConfigureCors();
+ 
+      services.ConfigureIISIntegration();
+ 
+      services.AddMvc();
+}            
+ 
+public void Configure(IApplicationBuilder app, IHostingEnvironment env)
+{
+    if (env.IsDevelopment())
+    {
+        app.UseDeveloperExceptionPage();
+    }
+ 
+    app.UseCors("CorsPolicy");
+ 
+    app.UseForwardedHeaders(new ForwardedHeadersOptions
+    {
+        ForwardedHeaders = ForwardedHeaders.All
+    });
+ 
+    app.Use(async (context, next) =>
+    {
+        await next();
+ 
+        if (context.Response.StatusCode == 404
+            && !Path.HasExtension(context.Request.Path.Value))
+        {
+            context.Request.Path = "/index.html";
+            await next();
+        }
+    });
+ 
+    app.UseStaticFiles();
+ 
+    app.UseMvc();
+}
+```
+
