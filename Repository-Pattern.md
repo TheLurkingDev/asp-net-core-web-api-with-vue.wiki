@@ -1,0 +1,116 @@
+Create a class library project within the solution called Entities
+Create a folder within Entities called Models
+Create the Models classes
+
+Owner
+```c#
+using System;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace Entities.Models
+{
+    [Table("owner")]
+    public class Owner
+    {
+        [Key]
+        public Guid OwnerId { get; set; }
+
+        [Required(ErrorMessage = "Name is required")]
+        [StringLength(60, ErrorMessage = "Name cannot be longer than 60 characters")]
+        public string Name { get; set; }
+
+        [Required(ErrorMessage = "Date of birth is required")]
+        public DateTime DateOfBirth { get; set; }
+
+        [Required(ErrorMessage = "Address is required")]
+        [StringLength(100, ErrorMessage = "Address cannot be longer than 100 characters")]
+        public string Address { get; set; }
+    }
+}
+
+```
+
+Account
+```c#
+using System;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace Entities.Models
+{
+    [Table("account")]
+    public class Account
+    {
+        [Key]
+        public Guid AccountId { get; set; }
+
+        [Required(ErrorMessage = "Date created is required")]
+        public DateTime DateCreated { get; set; }
+
+        [Required(ErrorMessage = "Account type is required")]
+        public string AccountType { get; set; }
+
+        [Required(ErrorMessage = "Owner Id is required")]
+        public Guid OwnerId { get; set; }
+    }
+}
+
+```
+
+In the root of the Entities project, create RepositoryContext class
+```c#
+using Entities.Models;
+using Microsoft.EntityFrameworkCore;
+
+namespace Entities
+{
+    public class RepositoryContext : DbContext
+    {
+        public RepositoryContext(DbContextOptions options)
+            :base(options)
+        {
+        }
+
+        public DbSet<Owner> Ownders { get; set; }
+        public DbSet<Account> Accounts { get; set; }
+    }
+}
+
+```
+
+In the AccountOwnerServer main project add Pomelo.EntityFrameworkCore.MySql from NuGet
+
+Add connectionstring to appsettings.json
+```json
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Warning"
+    }
+  },
+  "mysqlconnection": {
+    "connectionString": "server=localhost;userid=admin;password=@dm1n71!;database=accountowner"
+  },
+  "AllowedHosts": "*"
+}
+
+```
+
+In the ServiceExtensions class, add the using directives and then add the method ConfigureMySqlContext:
+
+```c#
+using Microsoft.Extensions.Configuration;
+using Microsoft.EntityFrameworkCore;
+ 
+public static void ConfigureMySqlContext(this IServiceCollection services, IConfiguration config)
+{
+    var connectionString = config["mysqlconnection:connectionString"];
+    services.AddDbContext<RepositoryContext>(o => o.UseMySql(connectionString));
+}
+```
+
+In the Startup class in the ConfigureServices method, add the context service to the IOC right above the services.AddMvc():
+```c#
+services.ConfigureMySqlContext(Configuration);
+```
