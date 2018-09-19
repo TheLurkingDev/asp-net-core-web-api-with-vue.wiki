@@ -114,3 +114,36 @@ In the Startup class in the ConfigureServices method, add the context service to
 ```c#
 services.ConfigureMySqlContext(Configuration);
 ```
+
+Create IRepositoryBase within the Contracts project
+
+```c#
+using System;
+using System.Collections.Generic;
+using System.Linq.Expressions;
+
+namespace Contracts
+{
+    public interface IRepositoryBase<T>
+    {
+        IEnumerable<T> FindAll();
+        IEnumerable<T> FindByCondition(Expression<Func<T, bool>> expression);
+
+        void Create(T entity);
+        void Update(T entity);
+        void Delete(T entity);
+        void Save();
+    }
+}
+
+```
+
+Create a new Class Library (.NET Core) project with the name Repository
+Add a reference to the Contracts project within the Repository project
+Add a reference to the Repository project from the main project
+Create RepositoryBase.cs class
+
+```c#
+
+```
+
