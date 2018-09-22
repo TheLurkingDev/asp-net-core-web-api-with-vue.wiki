@@ -208,7 +208,7 @@ using Entities.Models;
 
 namespace Contracts
 {
-    interface IOwnerRepository : IRepositoryBase<Owner>
+    public interface IOwnerRepository : IRepositoryBase<Owner>
     {
     }
 }
@@ -222,11 +222,52 @@ using Entities.Models;
 
 namespace Contracts
 {
-    interface IAccountRepository : IRepositoryBase<Account>
+    public interface IAccountRepository : IRepositoryBase<Account>
     {
     }
 }
 
+```
+
+
+Create the Repository user classes within the Repository project.
+
+### OwnerRepository
+
+```c#
+using Entities.Models;
+using Contracts;
+using Entities;
+
+namespace Repository
+{
+    public class OwnerRepository : RepositoryBase<Owner>, IOwnerRepository
+    {
+        public OwnerRepository(RepositoryContext repositoryContext)
+            :base(repositoryContext)
+        {
+        }
+    }
+}
+```
+
+### AccountRepository
+
+```c#
+using Contracts;
+using Entities;
+using Entities.Models;
+
+namespace Repository
+{
+    public class AccountRepository : RepositoryBase<Account>, IAccountRepository
+    {
+        public AccountRepository(RepositoryContext repositoryContext)
+            :base(repositoryContext)
+        {
+        }
+    }
+}
 ```
 
 
