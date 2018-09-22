@@ -2,7 +2,7 @@
 * Create a folder within Entities called Models
 * Create the Models classes
 
-Owner
+### Owner
 ```c#
 using System;
 using System.ComponentModel.DataAnnotations;
@@ -31,7 +31,7 @@ namespace Entities.Models
 
 ```
 
-Account
+###Account
 ```c#
 using System;
 using System.ComponentModel.DataAnnotations;
@@ -58,6 +58,7 @@ namespace Entities.Models
 
 ```
 
+### RepositoryContext
 In the root of the Entities project, create RepositoryContext class
 ```c#
 using Entities.Models;
