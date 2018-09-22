@@ -1,6 +1,6 @@
-Create a class library project within the solution called Entities
-Create a folder within Entities called Models
-Create the Models classes
+* Create a class library project within the solution called Entities
+* Create a folder within Entities called Models
+* Create the Models classes
 
 Owner
 ```c#
