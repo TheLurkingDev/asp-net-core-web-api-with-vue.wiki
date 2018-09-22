@@ -199,3 +199,35 @@ namespace Repository
 
 ```
 
+Create the interfaces in the Contracts project for the Owner and Account classes.
+
+### IOwnerRepository
+
+```c#
+using Entities.Models;
+
+namespace Contracts
+{
+    interface IOwnerRepository : IRepositoryBase<Owner>
+    {
+    }
+}
+
+```
+
+### IAccountRepository
+
+```c#
+using Entities.Models;
+
+namespace Contracts
+{
+    interface IAccountRepository : IRepositoryBase<Account>
+    {
+    }
+}
+
+```
+
+
+
