@@ -132,7 +132,8 @@ public Owner GetOwnerById(Guid ownerId)
 * Finally, change OwnerController
 
 ```c#
-public IActionResult GetOwnerById(Guid id)
+[HttpGet("{id}")]
+        public IActionResult GetOwnerById(Guid id)
         {
             try
             {
