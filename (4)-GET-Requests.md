@@ -99,4 +99,37 @@ namespace AccountOwnerServer.Controllers
 
 ```
 
+### GetOwnerById HTTP GET Request
+
+* Modify `IOwnerRepository`
+
+```c#
+using Entities.Models;
+using System;
+using System.Collections.Generic;
+
+namespace Contracts
+{
+    public interface IOwnerRepository : IRepositoryBase<Owner>
+    {
+        IEnumerable<Owner> GetAllOwners();
+        Owner GetOwnerById(Guid ownerId);
+    }
+}
+
+```
+
+* Implement the new interface member within `OwnerRepository`
+
+```c#
+public Owner GetOwnerById(Guid ownerId)
+        {
+            return FindByCondition(owner => owner.Id.Equals(ownerId)).FirstOrDefault();
+        }
+```
+
+
+
+
+
 
