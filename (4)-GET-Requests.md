@@ -171,3 +171,126 @@ public Owner GetOwnerById(Guid ownerId)
         }
 ```
 
+* Update `OwnerController`
+
+```c#
+try
+            {
+                var owner = _repository.Owner.GetOwnerById(id);
+
+                if(owner.Id == Guid.Empty)
+                {
+                    _logger.LogError($"Owner with id: {id}, was not found.");
+                    return NotFound();
+                }
+                
+                _logger.LogInfo($"Returned owner with id: {id}");
+                return Ok(owner);
+                
+            }
+```
+
+
+### DTO and Owner Details Request
+
+First, create an extended owner model (or DTO) which will help you return the owner with all related accounts to it.
+
+* Create a new folder within the Entities project called `ExtendedModels`
+* Create a class called `OwnerExtended`
+
+```c#
+using Entities.Models;
+using System;
+using System.Collections.Generic;
+
+namespace Entities.ExtendedModels
+{
+    public class OwnerExtended
+    {
+        public Guid Id { get; set; }
+        public string Name { get; set; }
+        public DateTime DateOfBirth { get; set; }
+        public string Address { get; set; }
+
+        public IEnumerable<Account> Accounts { get; set; }
+
+        public OwnerExtended()
+        {
+
+        }
+
+        public OwnerExtended(Owner owner)
+        {
+            Id = owner.Id;
+            Name = owner.Name;
+            DateOfBirth = owner.DateOfBirth;
+            Address = owner.Address;
+        }
+    }
+}
+
+```
+
+If you need to add some properties to the model class, you can always create extended models as shown above. Notice the property Accounts which will bind all the accounts related to the certain owner. Also, there is a constructor which takes the owner object as the parameter and maps it to all the properties of this class. All you have to do is to bind all accounts related to the owner object using the foreign key.
+
+* Modify IOwnerRepository to `GetOwnerWithDetails`
+
+```c#
+using Entities.ExtendedModels;
+using Entities.Models;
+using System;
+using System.Collections.Generic;
+
+namespace Contracts
+{
+    public interface IOwnerRepository : IRepositoryBase<Owner>
+    {
+        IEnumerable<Owner> GetAllOwners();
+        Owner GetOwnerById(Guid ownerId);
+        OwnerExtended GetOwnerWithDetails(Guid ownerId);
+    }
+}
+
+```
+
+* And modify OwnerRepository
+
+```c#
+public OwnerExtended GetOwnerWithDetails(Guid ownerId)
+        {
+            return new OwnerExtended(GetOwnerById(ownerId))
+            {
+                Accounts = RepositoryContext.Accounts.Where(account => account.OwnerId == ownerId)
+            };
+        }
+```
+
+* Modify OwnerController
+
+```c#
+[HttpGet("{id}/account")]
+        public IActionResult GetOwnerWithDetails(Guid id)
+        {
+            try
+            {
+                var owner = _repository.Owner.GetOwnerWithDetails(id);
+
+                if(owner.Id == Guid.Empty)
+                {
+                    _logger.LogError($"Owner with id: {id}, was not found.");
+                    return NotFound();
+                }
+
+                _logger.LogInfo($"Returned owner details of id: {id}.");
+                return Ok(owner);
+            }
+            catch(Exception ex)
+            {
+                _logger.LogError($"Something went wrong inside GetOwnerWithDetails action: {ex.Message}");
+                return StatusCode(500, "Internal server error");
+            }
+        }
+```
+
+
+
