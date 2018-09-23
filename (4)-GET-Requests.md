@@ -157,5 +157,17 @@ public Owner GetOwnerById(Guid ownerId)
         }
 ```
 
+### Code Refactoring
 
+To avoid returning null:
+* Change GetOwnerById within `OwnerRepository`
+
+```c#
+public Owner GetOwnerById(Guid ownerId)
+        {
+            return FindByCondition(owner => owner.Id.Equals(ownerId))
+                .DefaultIfEmpty(new Owner())
+                .FirstOrDefault();
+        }
+```
 
