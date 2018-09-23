@@ -129,7 +129,32 @@ public Owner GetOwnerById(Guid ownerId)
 ```
 
 
+* Finally, change OwnerController
 
+```c#
+public IActionResult GetOwnerById(Guid id)
+        {
+            try
+            {
+                var owner = _repository.Owner.GetOwnerById(id);
+
+                if(owner == null)
+                {
+                    _logger.LogError($"Owner with id: {id}, was not found.");
+                    return NotFound();
+                }
+                
+                _logger.LogInfo($"Returned owner with id: {id}");
+                return Ok(owner);
+                
+            }
+            catch(Exception ex)
+            {
+                _logger.LogError($"Something went wrong inside the GetOwnerById action: {ex.Message}");
+                return StatusCode(500, "Internal server error");
+            }
+        }
+```
 
 
 
