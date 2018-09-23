@@ -76,6 +76,7 @@ namespace AccountOwnerServer.Controllers
             _repository = repository;
         }
 
+        [HttpGet]
         public IActionResult GetAllOwners()
         {
             try
