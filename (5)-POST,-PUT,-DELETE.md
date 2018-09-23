@@ -38,6 +38,7 @@ public void CreateOwner(Owner owner)
 * Finally, modify OwnerController
 
 ```c#
+[HttpPost]
 public IActionResult CreateOwner([FromBody]Owner owner)
         {
             try
@@ -66,5 +67,8 @@ public IActionResult CreateOwner([FromBody]Owner owner)
         }
 ```
 
+Notice the owner parameter which comes from the client. You are not collecting it from the Uri but from the request body. Thus the usage of the [FromBody] attribute. Also, the owner object is a complex type and because of that, you have to use [FromBody].
+
+CreatedAtRoute will return a status code 201, which stands for Create. Also, it will populate the body of the response with the new owner object as well as the Location attribute within the response header with the address to retrieve that owner. You need to provide the name of the action, where you can retrieve the created entity.
 
 ### Refactoring
