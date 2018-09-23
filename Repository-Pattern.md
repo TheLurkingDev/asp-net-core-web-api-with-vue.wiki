@@ -380,5 +380,5 @@ Finally, to test the Repository, update ValuesController
         }
 ```
 
-
+This Repository Pattern has been created synchronously but it could be done asynchronously as well. If you want to learn how to do that you can visit [Implementing Async Repository in .NET Core](https://code-maze.com/async-generic-repository-pattern/). 
 
