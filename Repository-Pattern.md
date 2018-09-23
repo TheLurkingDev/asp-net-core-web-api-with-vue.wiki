@@ -336,5 +336,49 @@ namespace Repository
 
 ```
 
+Upate the ServiceExtensions class in the root project with the following code:
+
+```c#
+public static void ConfigureRepositoryWrapper(this IServiceCollection services)
+        {
+            services.AddScoped<IRepositoryWrapper, RepositoryWrapper>();
+        }
+```
+
+Update the Startup class in the root project by adding the following line just before `services.AddMvc()`:
+
+```c#
+services.ConfigureRepositoryWrapper();
+```
+
+Finally, to test the Repository, update ValuesController
+
+```c#
+[Route("api/[controller]")]
+    [ApiController]
+    public class ValuesController : ControllerBase
+    {
+        private ILoggerManager _logger;
+        private IRepositoryWrapper _repoWrapper;
+
+        public ValuesController(ILoggerManager logger, IRepositoryWrapper repositoryWrapper)
+        {
+            _logger = logger;
+            _repoWrapper = repositoryWrapper;
+        }
+        
+        // GET api/values
+        [HttpGet]
+        public ActionResult<IEnumerable<string>> Get()
+        {
+            var domesticAccounts = _repoWrapper.Account.FindByCondition(x => x.AccountType.Equals("Domestic"));
+            var owners = _repoWrapper.Owner.FindAll();
+
+            _logger.LogInfo("And now we have tested the Repository.");
+
+            return new string[] { "value1", "value2" };
+        }
+```
+
 
 
