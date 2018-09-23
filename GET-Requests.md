@@ -1,0 +1,13 @@
+The database logic will be kept inside the repository classes. Controllers will be responsible for handling requests, model validation and returning responses to the front end.
+
+# Creating the Controller
+
+* Right-click the controllers folder within the main project
+* Add New Item -> ASP.NET Core -> Api Controller Class
+* Name it OwnerController
+* Delete all actions within the class
+
+**Convention based routing** is called that way because it establishes a convention for the URL paths. The first part makes the mapping for the controller name, the second part makes the mapping for the action method and the third part is used for the optional parameter. You can configure this type of routing in the Startup class in the Configure method.
+
+**Attribute routing** uses the attributes to map the routes directly to the action methods inside the controller. Usually, the base route is placed above the controller class, as it is in our Web API controller class. Similarly, for the specific action methods, we create their routes right above them.
+
