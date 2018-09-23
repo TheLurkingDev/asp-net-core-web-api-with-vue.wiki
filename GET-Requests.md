@@ -11,3 +11,18 @@ The database logic will be kept inside the repository classes. Controllers will 
 
 **Attribute routing** uses the attributes to map the routes directly to the action methods inside the controller. Usually, the base route is placed above the controller class, as it is in our Web API controller class. Similarly, for the specific action methods, we create their routes right above them.
 
+* In the IOwnerRepository interface create a definition for the method GetAllOwners
+
+```c#
+using Entities.Models;
+using System.Collections.Generic;
+
+namespace Contracts
+{
+    public interface IOwnerRepository : IRepositoryBase<Owner>
+    {
+        IEnumerable<Owner> GetAllOwners();
+    }
+}
+
+```
