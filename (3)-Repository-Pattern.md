@@ -1,6 +1,6 @@
 * Create a class library project within the solution called Entities
 * Create a folder within Entities called Models
-* Create the Models classes
+* Create the Model classes
 
 ### Owner
 ```c#
@@ -56,6 +56,20 @@ namespace Entities.Models
     }
 }
 
+```
+
+Notice that all properties have the same name as the columns they are mapped to. But you can have the property with the different name than the column it points to, yet still map to each other. Use the[Column] attribute to do this. 
+
+```c#
+[Key]
+    [Column("AccountId")]
+    public Guid Id { get; set; }
+```
+
+```c#
+[Key]
+    [Column("OwnerId")]
+    public Guid Id { get; set; }
 ```
 
 ### RepositoryContext
