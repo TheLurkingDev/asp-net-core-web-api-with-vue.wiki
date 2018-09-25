@@ -72,3 +72,33 @@ Notice the owner parameter which comes from the client. You are not collecting i
 CreatedAtRoute will return a status code 201, which stands for Create. Also, it will populate the body of the response with the new owner object as well as the Location attribute within the response header with the address to retrieve that owner. You need to provide the name of the action, where you can retrieve the created entity.
 
 ### Refactoring
+
+* Create a new interface inside Entities project
+
+```c#
+using System;
+
+namespace Entities
+{
+    public interface IEntity
+    {
+        Guid Id { get; set; }
+    }
+}
+```
+
+* Create a folder called Extensions within the `Entities` project
+* Create interface `IEntityExtensions` within the new folder
+
+```c#
+namespace Entities.Extensions
+{
+    public static class IEntityExtensions
+    {
+
+    }
+}
+
+```
+
+
