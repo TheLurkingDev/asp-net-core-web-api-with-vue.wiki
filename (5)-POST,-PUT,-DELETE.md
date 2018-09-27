@@ -95,10 +95,138 @@ namespace Entities.Extensions
 {
     public static class IEntityExtensions
     {
-
+         public static bool IsObjectNull(this IEntity entity)
+        {
+            return entity == null;
+        }
     }
 }
 
 ```
+
+* Modify `Owner`, `OwnerExtended`, and `Account`, to implement the interface.
+* Now in the CreateOwner action method replace this code:
+```c#
+if(owner == null)
+```
+
+with this:
+```c#
+if(owner.IsObjectNull())
+```
+
+* Create another extension method within IEntityExtensions
+```c#
+public static bool IsEmptyObject(this IEntity entity)
+        {
+            return entity.Id.Equals(Guid.Empty);
+        }
+```
+
+* In `OwnerController` change this line:
+```c#
+if(owner.Id == Guid.Empty)
+```
+
+with this one
+```c#
+if(owner.IsEmptyObject())
+```
+
+
+# Handling PUT Request
+
+* Create `OwnerExtensions` within Entities.Extensions
+
+```c#
+using Entities.Models;
+
+namespace Entities.Extensions
+{
+    public static class OwnerExtensions
+    {
+        public static void Map(this Owner dbOwner, Owner owner)
+        {
+            dbOwner.Name = owner.Name;
+            dbOwner.Address = owner.Address;
+            dbOwner.DateOfBirth = owner.DateOfBirth;
+        }
+    }
+}
+
+```
+
+* Edit the `IOwnerRepository` interface
+```c#
+using Entities.ExtendedModels;
+using Entities.Models;
+using System;
+using System.Collections.Generic;
+
+namespace Contracts
+{
+    public interface IOwnerRepository : IRepositoryBase<Owner>
+    {
+        IEnumerable<Owner> GetAllOwners();
+        Owner GetOwnerById(Guid ownerId);
+        OwnerExtended GetOwnerWithDetails(Guid ownerId);
+        void CreateOwner(Owner owner);
+        void UpdateOwner(Owner dbOwner, Owner owner);
+    }
+}
+
+
+* Modify `OwnerRepository` to add `UpdateOwner` (will need a `using Entties.Extensions`)
+```c#
+public void UpdateOwner(Owner dbOwner, Owner owner)
+        {
+            dbOwner.Map(owner);
+            Update(dbOwner);
+            Save();
+        }
+```
+
+
+* Finally, alter `OwnerController`
+
+```c#
+[HttpPut("{id}")]
+public IActionResult UpdateOwner(Guid id, [FromBody]Owner owner)
+        {
+            try
+            {
+                if(owner.IsObjectNull())
+                {
+                    _logger.LogError("Owner object sent from client is null");
+                    return BadRequest("Owner object is null");
+                }
+
+                if(!ModelState.IsValid)
+                {
+                    _logger.LogError("Invalid owner object sent from client");
+                    return BadRequest("Invalid model object");
+                }
+
+                var dbOwner = _repository.Owner.GetOwnerById(id);
+                if(dbOwner.IsEmptyObject())
+                {
+                    _logger.LogError($"Owner with id: {id} was not found");
+                    return NotFound();
+                }
+
+                _repository.Owner.UpdateOwner(dbOwner, owner);
+
+                return NoContent();
+            }
+            catch(Exception ex)
+            {
+                _logger.LogError($"Error encountered within UpdateOwner action: {ex.Message}");
+                return StatusCode(500, "Internal Server Error");
+          
+```
+
+
+
+
 
 
