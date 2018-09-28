@@ -225,8 +225,103 @@ public IActionResult UpdateOwner(Guid id, [FromBody]Owner owner)
           
 ```
 
+# Handling a DELETE Request
 
+* Update `IOwnerRepository` in the `Contracts` project
 
+```c#
+using Entities.ExtendedModels;
+using Entities.Models;
+using System;
+using System.Collections.Generic;
 
+namespace Contracts
+{
+    public interface IOwnerRepository : IRepositoryBase<Owner>
+    {
+        IEnumerable<Owner> GetAllOwners();
+        Owner GetOwnerById(Guid ownerId);
+        OwnerExtended GetOwnerWithDetails(Guid ownerId);
+        void CreateOwner(Owner owner);
+        void UpdateOwner(Owner dbOwner, Owner owner);
+        void DeleteOwner(Owner owner);
+    }
+}
 
+```
 
+* Update OwnerRepository in the Repository project with a `DeleteOwner` methd
+
+```c#
+public void DeleteOwner(Owner owner)
+        {
+            Delete(owner);
+            Save();
+        }
+```
+
+* Add a `DeleteOwner` endpoint to `OwnerController`
+
+```c#
+[HttpDelete("{id}")]
+        public IActionResult DeleteOwner(Guid id)
+        {
+            try
+            {
+                var owner = _repository.Owner.GetOwnerById(id);
+                if(owner.IsEmptyObject())
+                {
+                    _logger.LogError($"Owner with id: {id} was not found");
+                    return NotFound();
+                }
+
+                _repository.Owner.DeleteOwner(owner);
+                return NoContent();
+            }
+            catch(Exception ex)
+            {
+                _logger.LogError($"Error encountered within DeleteOwner action: {ex.Message}");
+                return StatusCode(500, "Internal Server Error");
+            }
+        }
+```
+
+Presently, if you try to delete an owner that has accounts, you will get a 500 internal server error because we did not allow cascading delete within the database configuration.
+
+To rectify:
+
+* Modify `IAccountRepository`
+
+```c#
+using Entities.Models;
+using System;
+using System.Collections.Generic;
+
+namespace Contracts
+{
+    public interface IAccountRepository : IRepositoryBase<Account>
+    {
+        IEnumerable<Account> AccountsByOwner(Guid ownerId);
+    }
+}
+
+```
+
+* Add `AccountsByOwnwer` method to `AccountRepository`
+
+```c#
+public IEnumerable<Account> AccountsByOwner(Guid ownerId)
+        {
+            return FindByCondition(a => a.OwnerId.Equals(ownerId));
+        }
+```
+
+* Modify the `DeleteOwner` action in `OwnerController` by adding one more validation prior to deleting the owner
+
+```c#
+if(_repository.Account.AccountsByOwner(id).Any())
+                {
+                    _logger.LogError($"Cannot delete owner with id: {id}. Related accounts must be deleted first.");
+                    return BadRequest("Cannot delete owner.");
+                }
+```
