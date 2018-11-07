@@ -6,7 +6,9 @@
 
 # Configuring Services
 
-Since large applications could potentially contain many services, this implementation uses extension methods for each configuration and place the configuration code inside those methods.
+Since large applications could potentially contain many services, this implementation uses extension methods for each configuration.
+* Create a folder called `Extensions` in the project
+* Create a class within the folder called `ServiceExtensions`
 
 ```c#
 namespace AccountOwnerServer.Extensions
