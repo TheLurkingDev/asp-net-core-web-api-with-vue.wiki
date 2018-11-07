@@ -1,3 +1,9 @@
+# New Project
+
+* Create a new `ASP.NET Core Web Application` in Visual Studio
+* In the wizard, select `.NET Core` and `ASP.NET Core 2.0` from the top dropdowns
+* Select `Web Api`
+
 # Configuring Services
 
 Since large applications could potentially contain many services, this implementation uses extension methods for each configuration and place the configuration code inside those methods.
