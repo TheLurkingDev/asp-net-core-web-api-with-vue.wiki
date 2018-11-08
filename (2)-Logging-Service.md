@@ -23,7 +23,7 @@ namespace Contracts
 
 Add NuGet packages to LoggerService
 * Serilog
-* Serilog.Sings.File
+* Serilog.Sinks.File
 * Serilog.Extensions.Logging
 
 
