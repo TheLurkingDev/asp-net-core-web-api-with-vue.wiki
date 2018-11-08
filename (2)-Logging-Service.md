@@ -1,8 +1,8 @@
 This implementation uses Serilog.
 
 * Create two Class Library (.NET Core) projects within the solution
-* * Contracts
-* * LoggerService
+  * Contracts
+  * LoggerService
 
 Within the main project, add references to both `Contracts` and `LoggerService`.
 
