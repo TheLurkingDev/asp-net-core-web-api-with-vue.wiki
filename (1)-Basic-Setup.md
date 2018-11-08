@@ -11,6 +11,8 @@ Since large applications could potentially contain many services, this implement
 * Create a class within the folder called `ServiceExtensions`
 
 ```c#
+using Microsoft.Extensions.DependencyInjection;
+
 namespace AccountOwnerServer.Extensions
 {
     public static class ServiceExtensions
