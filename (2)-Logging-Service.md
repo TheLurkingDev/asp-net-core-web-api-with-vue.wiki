@@ -26,8 +26,10 @@ Add NuGet packages to LoggerService
 * Serilog.Sinks.File
 * Serilog.Extensions.Logging
 
+In the `LoggerService` project, add a reference to the `Contracts` project.
 
 Add LoggerManager.cs to LoggerService
+
 ```c#
 using Contracts;
 using Serilog;
