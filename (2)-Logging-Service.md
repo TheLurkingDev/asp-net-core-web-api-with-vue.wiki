@@ -4,6 +4,8 @@ This implementation uses Serilog.
 * * Contracts
 * * LoggerService
 
+Within the main project, add references to both `Contracts` and `LoggerService`.
+
 
 Within Contracts project, create ILoggerManager
 ```c#
