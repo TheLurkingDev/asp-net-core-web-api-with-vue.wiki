@@ -1,6 +1,6 @@
 This implementation uses Serilog.
 
-* Create two class library projects within the solution
+* Create two Class Library (.NET Core) projects within the solution
 * * Contracts
 * * LoggerService
 
