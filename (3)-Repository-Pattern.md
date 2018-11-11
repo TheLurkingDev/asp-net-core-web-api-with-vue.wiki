@@ -113,7 +113,7 @@ Add connectionstring to appsettings.json
 
 ```
 
-In the ServiceExtensions class, add the using directives and then add the method ConfigureMySqlContext:
+In the ServiceExtensions class, add the using directives and then add the method ConfigureMySqlContext. This example is for MySql:
 
 ```c#
 using Microsoft.Extensions.Configuration;
@@ -125,6 +125,19 @@ public static void ConfigureMySqlContext(this IServiceCollection services, IConf
     services.AddDbContext<RepositoryContext>(o => o.UseMySql(connectionString));
 }
 ```
+
+This code is for SQL Server:
+```c#
+using Microsoft.Extensions.Configuration;
+using Microsoft.EntityFrameworkCore;
+
+public static void ConfigureSqlContext(this IServiceCollection services, IConfiguration config)
+        {
+            var connectionString = config["sqlconnection:connectionString"];
+            services.AddDbContext<RepositoryContext>(o => o.UseSqlServer(connectionString));
+        }
+```
+
 
 In the Startup class in the ConfigureServices method, add the context service to the IOC right above the services.AddMvc():
 ```c#
