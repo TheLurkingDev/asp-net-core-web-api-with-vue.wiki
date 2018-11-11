@@ -88,7 +88,7 @@ namespace Entities
         {
         }
 
-        public DbSet<Owner> Ownders { get; set; }
+        public DbSet<Owner> Owners { get; set; }
         public DbSet<Account> Accounts { get; set; }
     }
 }
