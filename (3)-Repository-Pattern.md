@@ -1,4 +1,5 @@
 * Create a class library project within the solution called Entities
+* Install Microsoft.EntityFrameworkCore nuget package
 * Create a folder within Entities called Models
 * Create the Model classes
 
