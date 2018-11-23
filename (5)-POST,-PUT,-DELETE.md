@@ -174,7 +174,7 @@ namespace Contracts
         void UpdateOwner(Owner dbOwner, Owner owner);
     }
 }
-
+```
 
 * Modify `OwnerRepository` to add `UpdateOwner` (will need a `using Entties.Extensions`)
 ```c#
